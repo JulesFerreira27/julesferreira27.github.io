@@ -109,19 +109,20 @@ h2.sub{font-size:1.2rem;letter-spacing:-.01em;padding-bottom:.55rem;border-botto
 .examples figcaption b,.photo figcaption b{color:var(--fg);font-weight:600}
 a.zoomable{display:block;cursor:zoom-in}
 a.zoomable:hover img{border-color:var(--accent)}
-.photo{max-width:11rem;margin-top:.8rem}
-.photo.wide{max-width:22rem}
+.photo{max-width:7.5rem;margin-top:.7rem}
+.photo.wide{max-width:14rem}
+.event .photo figcaption,.timeline .photo figcaption,.event .carousel figcaption{margin-top:.35rem;font-size:.74rem;line-height:1.4}
 .photos{display:flex;flex-wrap:wrap;gap:0 1rem;align-items:flex-start}
 .timeline p.doc{margin-top:.55rem;font:500 .8rem/1.3 var(--mono)}
 /* carousel (photos of a congress): swipe or arrows; click a photo to enlarge it */
-.carousel{margin:.9rem 0 0;max-width:30rem}
+.carousel{margin:.7rem 0 0;max-width:17rem}
 .car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border:1px solid var(--rule);border-radius:3px;background:#000}
 .car-track::-webkit-scrollbar{display:none}
 .car-slide{flex:0 0 100%;scroll-snap-align:start;margin:0}
 .car-slide a{display:block;cursor:zoom-in}
 .car-slide img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
 .car-nav{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-top:.55rem}
-.car-nav button.car-btn{font:500 .9rem/1 var(--mono);color:var(--fg);background:transparent;border:1px solid var(--rule);border-radius:3px;width:2.2rem;height:2.2rem;cursor:pointer}
+.car-nav button.car-btn{font:500 .9rem/1 var(--mono);color:var(--fg);background:transparent;border:1px solid var(--rule);border-radius:3px;width:2rem;height:2rem;cursor:pointer}
 .car-nav button.car-btn:hover{border-color:var(--accent);color:var(--accent-ink)}
 .car-dots{display:flex;gap:.2rem}
 .car-dots button{width:1.6rem;height:1.6rem;border:0;padding:0;background:transparent;cursor:pointer;display:grid;place-items:center}
@@ -160,31 +161,33 @@ svg.strip{display:block;width:100%;min-width:640px;height:auto}
 .chips li{font:400 .82rem/1.25 var(--mono);background:var(--chip);padding:.42rem .6rem;border-radius:3px}
 
 /* ---------- publications ---------- */
-.pub-list{display:flex;flex-direction:column;gap:2rem}
-.yr-sep{display:flex;align-items:center;gap:.8rem;margin:0;font:500 .9rem/1 var(--mono);letter-spacing:.06em;color:var(--accent-ink);font-variant-numeric:tabular-nums}
+/* two columns of entries, numbered from the newest (top) down */
+.pub-list{display:grid;grid-template-columns:minmax(0,1fr);gap:1.8rem 2.2rem;align-items:start}
+@media (min-width:1100px){.pub-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.yr-sep{grid-column:1 / -1;display:flex;align-items:center;gap:.8rem;margin:0;font:500 .9rem/1 var(--mono);letter-spacing:.06em;color:var(--accent-ink);font-variant-numeric:tabular-nums}
 .yr-sep::after{content:"";flex:1;border-top:1px solid var(--rule)}
-.pub{display:grid;grid-template-columns:10.5rem minmax(0,1fr);gap:1.6rem;align-items:start}
-.pub .fig{display:block;cursor:zoom-in;text-decoration:none;color:var(--muted)}
-.pub .fig img{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:3px;background:#fff;transition:border-color .15s}
-.pub .fig span{display:block;margin-top:.45rem;font:400 .7rem/1.3 var(--mono);letter-spacing:.03em}
-.pub .fig:hover img{border-color:var(--accent)}
-.pub .fig:hover span{color:var(--accent-ink)}
-.pub-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .7rem;font:500 .76rem/1 var(--mono);letter-spacing:.04em}
-.pub-meta .yr{color:var(--muted);font-variant-numeric:tabular-nums}
+.pub{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.7rem 1rem;align-items:start;padding-top:.8rem;border-top:1px solid var(--rule)}
+.pub-meta{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .6rem;font:500 .72rem/1.3 var(--mono);letter-spacing:.03em}
+.pub-meta .num{font:700 1.05rem/1 var(--display);color:var(--accent-ink);font-variant-numeric:tabular-nums;min-width:1.5rem}
 .pub-meta .jr{color:var(--fg)}
-.badge{display:inline-block;padding:.32rem .45rem;border-radius:3px;border:1px solid var(--accent);color:var(--accent-ink);font:500 .72rem/1 var(--mono);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.pub-side{display:flex;flex-direction:column;gap:.5rem}
+.pub-side .badges{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem}
+.pub .fig{display:block;cursor:zoom-in;text-decoration:none}
+.pub .fig img{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:3px;background:#fff;transition:border-color .15s}
+.pub .fig:hover img{border-color:var(--accent)}
+.badge{display:inline-block;padding:.22rem .36rem;border-radius:3px;border:1px solid var(--accent);color:var(--accent-ink);font:500 .64rem/1 var(--mono);letter-spacing:.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .badge.soft{border-color:var(--rule);color:var(--muted)}
 .badge.oa{border-color:var(--rule);color:var(--fg)}
 .badge.acc{border-color:var(--accent);background:var(--accent);color:#0b0a09}
-.pub h3{font-size:1.08rem;line-height:1.3;margin-top:.6rem;font-weight:700}
-.fields{display:flex;flex-wrap:wrap;gap:.3rem;list-style:none;margin:.55rem 0 0;padding:0}
-.fields li{font:500 .7rem/1 var(--mono);letter-spacing:.03em;color:var(--muted);background:var(--chip);padding:.32rem .45rem;border-radius:3px}
+.pub h3{font:600 .95rem/1.35 var(--body);letter-spacing:0}
 .pub h3 a{color:var(--fg);text-decoration:none}
 .pub h3 a:hover{color:var(--accent-ink);text-decoration:underline}
-.pub .result{margin-top:.55rem;font-size:.98rem}
-.pub .ref{margin-top:.6rem;font-size:.85rem;line-height:1.5;color:var(--muted)}
+.pub .ref{margin-top:.45rem;font-size:.8rem;line-height:1.5;color:var(--muted)}
 .pub .ref b{color:var(--fg);font-weight:600}
 .pub .ref a{overflow-wrap:anywhere}
+.fields{list-style:none;margin:.45rem 0 0;padding:0;font:400 .68rem/1.4 var(--mono);color:var(--muted);letter-spacing:.02em}
+.fields li{display:inline}
+.fields li + li::before{content:", "}
 .credit{font:400 .74rem/1.5 var(--mono);color:var(--muted)}
 
 /* figure viewer */
@@ -202,31 +205,39 @@ dialog.zoom::backdrop{background:rgba(0,0,0,.86)}
 .zoom-body img.actual{max-width:none;max-height:none;cursor:zoom-out}
 
 /* ---------- congresses, funding, experience ---------- */
-.year-block{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:1.4rem}
-.year-block .yr{font:700 1.5rem/1 var(--display);color:var(--accent-ink);font-variant-numeric:tabular-nums;padding-top:.15rem}
-.events{display:flex;flex-direction:column;gap:1.5rem;list-style:none;margin:0;padding:0}
-.event .ev{font:700 1rem/1.3 var(--display)}
+.ev-list{display:flex;flex-direction:column;gap:1.4rem}
+.events{display:grid;grid-template-columns:minmax(0,1fr);gap:1.8rem 2.2rem;align-items:start;list-style:none;margin:0;padding:0}
+@media (min-width:1100px){.events{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.event{padding-top:.8rem;border-top:1px solid var(--rule)}
+.ev-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .6rem}
+.event .place{font:400 .72rem/1.4 var(--mono);color:var(--muted)}
 .event .place .kind{color:var(--accent)}
-.event .place{font:400 .78rem/1.4 var(--mono);color:var(--muted);margin-top:.25rem}
-.event .talk{margin-top:.45rem;font-style:italic}
-.event .by{font-size:.88rem;color:var(--muted);margin-top:.3rem}
+.event .ev{font:600 .95rem/1.35 var(--body);margin-top:.45rem}
+.event .ev-note{font-size:.8rem;line-height:1.4;color:var(--muted);margin-top:.15rem}
+.events.seminars > .event:first-child{border-top:0;padding-top:0}
+@media (min-width:1100px){.events.seminars > .event:nth-child(2){border-top:0;padding-top:0}}
+.event .talk{margin-top:.35rem;font-size:.88rem;line-height:1.45;font-style:italic}
+.event .by{font-size:.8rem;color:var(--muted);margin-top:.3rem}
 .event .by b{color:var(--fg);font-weight:600}
-.event .src{font:400 .78rem/1.4 var(--mono);margin-top:.35rem}
+.event .src{font:400 .72rem/1.4 var(--mono);margin-top:.35rem}
+.event .photos{gap:0 .8rem}
 
 .rows{display:flex;flex-direction:column;list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
 .rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;padding-block:1.1rem;border-bottom:1px solid var(--rule);align-items:baseline}
-.rows .what{font:700 1rem/1.3 var(--display)}
-.rows .who{font-size:.93rem;color:var(--muted);margin-top:.25rem}
-.rows .code{font:400 .78rem/1.4 var(--mono);color:var(--muted);margin-top:.3rem}
+.rows .what{font:600 .97rem/1.35 var(--body)}
+.rows .who{font-size:.88rem;color:var(--muted);margin-top:.2rem}
+.rows .code{font:400 .74rem/1.4 var(--mono);color:var(--muted);margin-top:.25rem}
+.rows.dated li{grid-template-columns:8rem minmax(0,1fr);gap:1.2rem}
+.rows .when .label{color:var(--accent-ink)}
 .rows .amt{font:500 .95rem/1 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 
-.timeline{display:flex;flex-direction:column;gap:1.8rem;list-style:none;margin:0;padding:0}
-.timeline li{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:1.4rem}
+.timeline{display:flex;flex-direction:column;gap:1.5rem;list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:1.2rem}
 .timeline .when{padding-top:.2rem}
 .timeline .when .label{color:var(--accent-ink)}
-.timeline h3{font-size:1.05rem}
-.timeline .inst{font-size:.95rem;color:var(--muted);margin-top:.25rem}
-.timeline p.desc{margin-top:.5rem;font-size:.97rem}
+.timeline h3{font:600 .97rem/1.35 var(--body)}
+.timeline .inst{font-size:.88rem;color:var(--muted);margin-top:.2rem}
+.timeline p.desc{margin-top:.4rem;font-size:.9rem}
 
 /* ---------- contact ---------- */
 .contact{display:flex;flex-direction:column;gap:1.4rem}
@@ -256,10 +267,15 @@ address{font-style:normal;line-height:1.55}
 .feature .fref{font-size:.85rem;line-height:1.5;color:var(--muted)}
 .feature .fref b{color:var(--fg);font-weight:600}
 .feature .fref a{overflow-wrap:anywhere}
+.feature.compact{grid-template-columns:5.5rem minmax(0,1fr);gap:1rem;padding:.8rem .9rem;margin-top:.8rem}
+.feature.compact h3{font:600 .97rem/1.35 var(--body);margin-top:.3rem}
+.feature.compact .reach-stats{margin-top:.5rem;gap:.35rem}
+.feature.compact .reach-stats li{font-size:.7rem;padding:.3rem .45rem}
+.feature.compact .fref{margin-top:.45rem;font-size:.8rem}
 .news{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-direction:column;gap:.6rem}
 .news li{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:1rem;font-size:.95rem}
 .news .ndate{font:500 .78rem/1.6 var(--mono);color:var(--accent-ink)}
-@media (max-width:860px){.feature{grid-template-columns:6rem minmax(0,1fr);gap:.9rem}.news li{grid-template-columns:minmax(0,1fr);gap:.1rem}}
+@media (max-width:860px){.feature{grid-template-columns:6rem minmax(0,1fr);gap:.9rem}.feature.compact{grid-template-columns:4.5rem minmax(0,1fr)}.news li{grid-template-columns:minmax(0,1fr);gap:.1rem}}
 /* ---------- outreach ---------- */
 .reach-stats{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem;list-style:none;padding:0}
 .reach-stats li{font:500 .78rem/1.25 var(--mono);background:var(--chip);color:var(--accent-ink);padding:.42rem .6rem;border-radius:3px}
@@ -301,9 +317,8 @@ footer.foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rule
   .portrait{order:-1;max-width:10.5rem}
   .interests{grid-template-columns:minmax(0,1fr)}
   .skill-row{grid-template-columns:minmax(0,1fr);gap:.5rem}
-  .pub{grid-template-columns:6.5rem minmax(0,1fr);gap:1rem}
-  .year-block{grid-template-columns:minmax(0,1fr);gap:.8rem}
-  .timeline li{grid-template-columns:minmax(0,1fr);gap:.4rem}
+  .pub{gap:.6rem .85rem}
+  .timeline li,.rows.dated li{grid-template-columns:minmax(0,1fr);gap:.4rem}
   .mail{grid-template-columns:minmax(0,1fr);gap:.4rem}
 }
 @media (prefers-reduced-motion:no-preference){ section[data-tab]{animation:in .25s ease-out} @keyframes in{from{opacity:.4}to{opacity:1}} }
@@ -348,8 +363,8 @@ footer.foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rule
       <p class="more">I am a macroevolutionist, taxonomist and systematist working on Coleoptera, currently completing my PhD under the supervision of Dr David Peris (Institut Botànic de Barcelona) and Dr Fabien L. Condamine (Institut des Sciences de l’Évolution de Montpellier). Working at the interface between neontology and palaeontology, I describe new fossil and extant beetle taxa and analyse phylogenies and fossil data, separately or together, to date clades and try to understand how beetle lineages diversified. To do so, I employ state-of-the-art phylogenetic and macroevolutionary methods.</p>
       <div class="where">
         <div class="lab">Current affiliations</div>
-        <div>Institut Botànic de Barcelona (CSIC-CMCNB)</div>
-        <div>Facultat de Ciències de la Terra, Universitat de Barcelona</div>
+        <div>Departament de Biodiversitat, Sistemàtica i Evolució, Institut Botànic de Barcelona (CSIC-CMCNB)</div>
+        <div>Departament de Dinàmica de la Terra i de l’Oceà, Facultat de Ciències de la Terra, Universitat de Barcelona</div>
         <div class="logos"><img src="img/logo_ibb.png" alt="Institut Botànic de Barcelona (CSIC – Ajuntament de Barcelona)" width="263" height="140"><img src="img/logo_ub.png" alt="Universitat de Barcelona" width="465" height="140"></div>
       </div>
       <p class="counts"><b>12</b> peer-reviewed articles (<b>11</b> as first author) · <b>7</b> congress contributions (<b>5</b> oral) · <b>1</b> seminar</p>
@@ -465,138 +480,163 @@ footer.foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rule
   </div>
 
   <div class="pub-list">
-    <!-- one publication: copy an <article> block to add a new one -->
+    <!-- one publication: copy an <article> block and put it on top with the next number (13, 14...) -->
     <h2 class="yr-sep">2026</h2>
     <article class="pub">
-      <a class="fig" href="img/fig/europs.jpg" data-zoom data-caption="The earliest Europs species in Oise amber, with phoretic mites · Royal Society Open Science (2026, accepted)"><img src="img/fig/europs_t.jpg" alt="Europs beetle in Oise amber with phoretic mites" width="440" height="411" loading="lazy"></a>
-      <div>
-        <div class="pub-meta"><span class="yr">2026</span><span class="jr">Royal Society Open Science</span><span class="badge">IF 3.0</span><span class="badge oa">Open access</span><span class="badge acc">Accepted</span></div>
+      <div class="pub-meta"><span class="num">12</span><span class="jr">Royal Society Open Science</span></div>
+      <div class="pub-side">
+        <a class="fig" href="img/fig/europs.jpg" data-zoom data-caption="The earliest Europs species in Oise amber, with phoretic mites · Royal Society Open Science (2026)"><img src="img/fig/europs_t.jpg" alt="Europs beetle in Oise amber with phoretic mites" width="440" height="411" loading="lazy"></a>
+        <div class="badges"><span class="badge">IF 3.0</span><span class="badge oa">Open access</span></div>
+      </div>
+      <div class="pub-body">
+        <h3><a href="https://doi.org/10.1098/rsos.262834" target="_blank" rel="noopener">A ride for eternity: the earliest species of <i class="tx">Europs</i> (Coleoptera: Monotomidae) from the lowermost Eocene Oise amber (France) with phoretic mites</a></h3>
+        <p class="ref"><b>Ferreira, J.</b>, Spiessberger, E. L., Nel, A., Patera, A., Pajot, L., &amp; Peris, D. (2026). <i>Royal Society Open Science</i>, 13, 262834.<br><a href="https://doi.org/10.1098/rsos.262834" target="_blank" rel="noopener">https://doi.org/10.1098/rsos.262834</a></p>
         <ul class="fields" aria-label="Research fields"><li>Palaeoecology</li><li>Palaeontology</li><li>Taxonomy</li></ul>
-        <h3>A ride for eternity: the earliest species of <i class="tx">Europs</i> (Coleoptera: Monotomidae) from the lowermost Eocene Oise amber (France) with phoretic mites</h3>
       </div>
     </article>
 
     <article class="pub">
-      <a class="fig" href="img/fig/palaeocnopus.jpg" data-zoom data-caption="†Palaeocnopus testardi Ferreira, 2026 in Oise amber and its 3D reconstruction · Fossil Record (2026)"><img src="img/fig/palaeocnopus_t.jpg" alt="Palaeocnopus testardi in Oise amber (left) and its synchrotron 3D reconstruction (right)" width="440" height="447" loading="lazy"></a>
-      <div>
-        <div class="pub-meta"><span class="yr">2026</span><span class="jr">Fossil Record</span><span class="badge">IF 2.0</span><span class="badge oa">Open access</span></div>
+      <div class="pub-meta"><span class="num">11</span><span class="jr">Fossil Record</span></div>
+      <div class="pub-side">
+        <a class="fig" href="img/fig/palaeocnopus.jpg" data-zoom data-caption="†Palaeocnopus testardi Ferreira, 2026 in Oise amber and its 3D reconstruction · Fossil Record (2026)"><img src="img/fig/palaeocnopus_t.jpg" alt="Palaeocnopus testardi in Oise amber (left) and its synchrotron 3D reconstruction (right)" width="440" height="447" loading="lazy"></a>
+        <div class="badges"><span class="badge">IF 2.0</span><span class="badge oa">Open access</span></div>
+      </div>
+      <div class="pub-body">
+        <h3><a href="https://doi.org/10.3897/fr.29.217019" target="_blank" rel="noopener">First occurrence of †<i class="tx">Palaeocnopus</i> (Coleoptera, Tenebrionoidea, Aderidae) in the lowermost Eocene Oise amber (France), with notes on beetle genera shared with the uppermost Eocene Baltic-related ambers</a></h3>
+        <p class="ref"><b>Ferreira, J.</b>, Patera, A., Spiessberger, E. L., &amp; Nel, A. (2026). <i>Fossil Record</i>, 29(2), 919–930.<br><a href="https://doi.org/10.3897/fr.29.217019" target="_blank" rel="noopener">https://doi.org/10.3897/fr.29.217019</a></p>
         <ul class="fields" aria-label="Research fields"><li>Palaeoecology</li><li>Palaeontology</li><li>Taxonomy</li></ul>
-        <h3>First occurrence of †<i class="tx">Palaeocnopus</i> (Coleoptera, Tenebrionoidea, Aderidae) in the lowermost Eocene Oise amber (France), with notes on beetle genera shared with the uppermost Eocene Baltic-related ambers</h3>
-        <p class="result">Describes †<i class="tx">Palaeocnopus testardi</i> Ferreira, 2026 (genus †<i class="tx">Palaeocnopus</i> Alekseev &amp; Grzymala, 2015) from synchrotron 3D renderings, the first record of the genus outside the Baltic-related ambers and the first documented extinct beetle genus shared by the c. 53 Ma Oise amber and the c. 36 Ma Baltic-related ambers, and compiles the beetle genera common to both deposits.</p>
-        <p class="ref"><b>Ferreira, J.</b>, Patera, A., Spiessberger, E. L., &amp; Nel, A. (2026). First occurrence of †<i>Palaeocnopus</i> (Coleoptera, Tenebrionoidea, Aderidae) in the lowermost Eocene Oise amber (France), with notes on beetle genera shared with the uppermost Eocene Baltic-related ambers. <i>Fossil Record</i>, 29(2), 919–930.<br><a href="https://doi.org/10.3897/fr.29.217019" target="_blank" rel="noopener">https://doi.org/10.3897/fr.29.217019</a></p>
       </div>
     </article>
 
     <article class="pub">
-      <a class="fig" href="img/fig/dytbio.jpg" data-zoom data-caption="Graphical abstract · Systematic Entomology (2026)"><img src="img/fig/dytbio_t.jpg" alt="Graphical abstract: a diving beetle, range size by habitat type (lotic, lentic, both) and a world map of dispersal routes between biogeographic regions" width="440" height="367" loading="lazy"></a>
-      <div>
-        <div class="pub-meta"><span class="yr">2026</span><span class="jr">Systematic Entomology</span><span class="badge">IF 4.3</span><span class="badge oa">Open access</span></div>
-        <ul class="fields" aria-label="Research fields"><li>Ecological niches</li><li>Historical biogeography</li><li>Macroevolution</li><li>Phylogenetic comparative methods</li></ul>
+      <div class="pub-meta"><span class="num">10</span><span class="jr">Systematic Entomology</span></div>
+      <div class="pub-side">
+        <a class="fig" href="img/fig/dytbio.jpg" data-zoom data-caption="Graphical abstract · Systematic Entomology (2026)"><img src="img/fig/dytbio_t.jpg" alt="Graphical abstract: a diving beetle, range size by habitat type (lotic, lentic, both) and a world map of dispersal routes between biogeographic regions" width="440" height="367" loading="lazy"></a>
+        <div class="badges"><span class="badge">IF 4.3</span><span class="badge oa">Open access</span></div>
+      </div>
+      <div class="pub-body">
         <h3><a href="https://doi.org/10.1111/syen.70076" target="_blank" rel="noopener">Exploring the historical biogeography of diving beetles (Coleoptera: Adephaga: Dytiscidae) and the determinants of their biogeographic range size</a></h3>
-        <p class="result">A dated genus-level phylogeny covering 76% of genera places the origin of diving beetles in the Nearctic (or Nearctic + Neotropics) in the Late Triassic (c. 210 Ma); habitat type, niche breadth and diversification rates are associated with range size, whereas body size is not.</p>
         <p class="ref"><b>Ferreira, J.</b>, Toussaint, E. F. A., &amp; Condamine, F. L. (2026). <i>Systematic Entomology</i>, 51(4), e70076.<br><a href="https://doi.org/10.1111/syen.70076" target="_blank" rel="noopener">https://doi.org/10.1111/syen.70076</a></p>
+        <ul class="fields" aria-label="Research fields"><li>Ecological niches</li><li>Historical biogeography</li><li>Macroevolution</li><li>Phylogenetic comparative methods</li></ul>
       </div>
     </article>
 
     <article class="pub">
-      <a class="fig" href="img/fig/cnopus.jpg" data-zoom data-caption="†Cnopus twentyonepilotorum Ferreira &amp; Nel, 2026 in Oise amber and its 3D reconstruction · ZooKeys (2026)"><img src="img/fig/cnopus_t.jpg" alt="Cnopus twentyonepilotorum in Oise amber (left) and its synchrotron 3D reconstruction (right)" width="440" height="450" loading="lazy"></a>
-      <div>
-        <div class="pub-meta"><span class="yr">2026</span><span class="jr">ZooKeys</span><span class="badge">IF 1.5</span><span class="badge oa">Open access</span></div>
-        <ul class="fields" aria-label="Research fields"><li>Palaeoecology</li><li>Palaeontology</li><li>Taxonomy</li></ul>
+      <div class="pub-meta"><span class="num">9</span><span class="jr">ZooKeys</span></div>
+      <div class="pub-side">
+        <a class="fig" href="img/fig/cnopus.jpg" data-zoom data-caption="†Cnopus twentyonepilotorum Ferreira &amp; Nel, 2026 in Oise amber and its 3D reconstruction · ZooKeys (2026)"><img src="img/fig/cnopus_t.jpg" alt="Cnopus twentyonepilotorum in Oise amber (left) and its synchrotron 3D reconstruction (right)" width="440" height="450" loading="lazy"></a>
+        <div class="badges"><span class="badge">IF 1.5</span><span class="badge oa">Open access</span></div>
+      </div>
+      <div class="pub-body">
         <h3><a href="https://doi.org/10.3897/zookeys.1297.210120" target="_blank" rel="noopener">First fossil species of puppet beetles (Coleoptera, Tenebrionoidea, Aderidae) from the lowermost Eocene Oise amber (France), with a review of the fossil record of Aderidae</a></h3>
-        <p class="result">Describes †<i class="tx">Cnopus twentyonepilotorum</i> Ferreira &amp; Nel, 2026 (genus <i class="tx">Cnopus</i> Champion, 1893), the first puppet beetle formally described from the c. 53 Ma Oise amber, from synchrotron 3D renderings, and reviews the whole fossil record of the family.</p>
-        <p class="ref"><b>Ferreira, J.</b>, Spiessberger, E. L., Nel, A., Patera, A., &amp; Peris, D. (2026). First fossil species of puppet beetles (Coleoptera, Tenebrionoidea, Aderidae) from the lowermost Eocene Oise amber (France), with a review of the fossil record of Aderidae. <i>ZooKeys</i>, 1297, 153–180.<br><a href="https://doi.org/10.3897/zookeys.1297.210120" target="_blank" rel="noopener">https://doi.org/10.3897/zookeys.1297.210120</a></p>
-      </div>
-    </article>
-
-
-    <article class="pub">
-      <a class="fig" href="img/fig/ptin.jpg" data-zoom data-caption="Graphical abstract · Annals of the Entomological Society of America (2026)"><img src="img/fig/ptin_t.jpg" alt="Imaginedraconium daemon in Oise amber (left) and its 3D reconstruction in ventral view with the legs in colour (right)" width="440" height="330" loading="lazy"></a>
-      <div>
-        <div class="pub-meta"><span class="yr">2026</span><span class="jr">Annals of the Entomological Society of America</span><span class="badge">IF 2.2</span></div>
+        <p class="ref"><b>Ferreira, J.</b>, Spiessberger, E. L., Nel, A., Patera, A., &amp; Peris, D. (2026). <i>ZooKeys</i>, 1297, 153–180.<br><a href="https://doi.org/10.3897/zookeys.1297.210120" target="_blank" rel="noopener">https://doi.org/10.3897/zookeys.1297.210120</a></p>
         <ul class="fields" aria-label="Research fields"><li>Palaeoecology</li><li>Palaeontology</li><li>Taxonomy</li></ul>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="pub-meta"><span class="num">8</span><span class="jr">Annals of the Entomological Society of America</span></div>
+      <div class="pub-side">
+        <a class="fig" href="img/fig/ptin.jpg" data-zoom data-caption="Graphical abstract · Annals of the Entomological Society of America (2026)"><img src="img/fig/ptin_t.jpg" alt="Imaginedraconium daemon in Oise amber (left) and its 3D reconstruction in ventral view with the legs in colour (right)" width="440" height="330" loading="lazy"></a>
+        <div class="badges"><span class="badge">IF 2.2</span></div>
+      </div>
+      <div class="pub-body">
         <h3><a href="https://doi.org/10.1093/aesa/saag043" target="_blank" rel="noopener">Synchrotron X-ray microtomography reveals the first fossil species of the “Cryptoramorphini” group (Coleoptera: Ptinidae: Dorcatominae) from the lowermost Eocene Oise amber of France</a></h3>
-        <p class="result">Synchrotron phase-contrast imaging of a c. 53 Ma inclusion reveals †<i class="tx">Imaginedraconium daemon</i> Ferreira, 2026 (new genus †<i class="tx">Imaginedraconium</i> Ferreira, 2026), the first fossil of the “Cryptoramorphini” group and the second-oldest record of the subfamily Dorcatominae.</p>
         <p class="ref"><b>Ferreira, J.</b>, Spiessberger, E. L., Nel, A., Patera, A., &amp; Peris, D. (2026). <i>Annals of the Entomological Society of America</i>, saag043.<br><a href="https://doi.org/10.1093/aesa/saag043" target="_blank" rel="noopener">https://doi.org/10.1093/aesa/saag043</a></p>
+        <ul class="fields" aria-label="Research fields"><li>Palaeoecology</li><li>Palaeontology</li><li>Taxonomy</li></ul>
       </div>
     </article>
 
     <article class="pub">
-      <a class="fig" href="img/fig/cydon.jpg" data-zoom data-caption="Graphical abstract · Insect Systematics and Diversity (2026)"><img src="img/fig/cydon_t.jpg" alt="Photograph and drawing of Cydonius musei next to the dated phylogeny of Trechinae" width="440" height="340" loading="lazy"></a>
-      <div>
-        <div class="pub-meta"><span class="yr">2026</span><span class="jr">Insect Systematics and Diversity</span><span class="badge">IF 2.3</span><span class="badge oa">Open access</span></div>
-        <ul class="fields" aria-label="Research fields"><li>Dating</li><li>Palaeoecology</li><li>Palaeontology</li><li>Taxonomy</li></ul>
+      <div class="pub-meta"><span class="num">7</span><span class="jr">Insect Systematics and Diversity</span></div>
+      <div class="pub-side">
+        <a class="fig" href="img/fig/cydon.jpg" data-zoom data-caption="Graphical abstract · Insect Systematics and Diversity (2026)"><img src="img/fig/cydon_t.jpg" alt="Photograph and drawing of Cydonius musei next to the dated phylogeny of Trechinae" width="440" height="340" loading="lazy"></a>
+        <div class="badges"><span class="badge">IF 2.3</span><span class="badge oa">Open access</span></div>
+      </div>
+      <div class="pub-body">
         <h3><a href="https://doi.org/10.1093/isd/ixag028" target="_blank" rel="noopener">New fossil species of Trechinae (Coleoptera: Carabidae) from mid-Cretaceous French amber helps refining the age of the subfamily and its tribes under total-evidence dating</a></h3>
-        <p class="result">†<i class="tx">Cydonius musei</i> Ferreira &amp; Quéinnec, 2026 (new genus †<i class="tx">Cydonius</i> Ferreira &amp; Quéinnec, 2026), the oldest known Trechinae (c. 100 Ma, Charentese amber), is recovered as sister to the soil-dwelling Anillini, and total-evidence dating places the crown of the subfamily around 137.6 Ma.</p>
         <p class="ref"><b>Ferreira, J.</b>, Quéinnec, É., Pajot, L., Perrichot, V., &amp; Peris, D. (2026). <i>Insect Systematics and Diversity</i>, 10(4), ixag028.<br><a href="https://doi.org/10.1093/isd/ixag028" target="_blank" rel="noopener">https://doi.org/10.1093/isd/ixag028</a></p>
+        <ul class="fields" aria-label="Research fields"><li>Dating</li><li>Palaeoecology</li><li>Palaeontology</li><li>Taxonomy</li></ul>
       </div>
     </article>
 
     <article class="pub">
-      <a class="fig" href="img/fig/dyt.jpg" data-zoom data-caption="Figure 4 · Palaeontology (2026)"><img src="img/fig/dyt_t.jpg" alt="Dated genus-level phylogeny of Dytiscidae with fossil-based genus ages, the number of fossil genera through time, temperature and palaeogeographic maps" width="440" height="618" loading="lazy"></a>
-      <div>
-        <div class="pub-meta"><span class="yr">2026</span><span class="jr">Palaeontology</span><span class="badge">IF 3.2</span><span class="badge oa">Open access</span></div>
-        <ul class="fields" aria-label="Research fields"><li>Dating</li><li>Dating methods</li><li>Macroevolution</li><li>Palaeontology</li></ul>
+      <div class="pub-meta"><span class="num">6</span><span class="jr">Palaeontology</span></div>
+      <div class="pub-side">
+        <a class="fig" href="img/fig/dyt.jpg" data-zoom data-caption="Figure 4 · Palaeontology (2026)"><img src="img/fig/dyt_t.jpg" alt="Dated genus-level phylogeny of Dytiscidae with fossil-based genus ages, the number of fossil genera through time, temperature and palaeogeographic maps" width="440" height="618" loading="lazy"></a>
+        <div class="badges"><span class="badge">IF 3.2</span><span class="badge oa">Open access</span></div>
+      </div>
+      <div class="pub-body">
         <h3><a href="https://doi.org/10.1111/pala.70074" target="_blank" rel="noopener">A deep dive into the fossil record of diving beetles (Coleoptera: Dytiscidae): Bayesian inferences elucidate their origin and pulsed diversification at the genus level</a></h3>
-        <p class="result">With the Bayesian Brownian Bridge model and fossils of 41 genera and 155 species, diving beetles are dated to the Late Triassic (c. 220 Ma) or Early Jurassic (c. 190 Ma), followed by pulses of diversification probably linked to tectonic and climatic change.</p>
         <p class="ref"><b>Ferreira, J.</b>, Jouault, C., Condamine, F. L., &amp; Peris, D. (2026). <i>Palaeontology</i>, 69(3), e70074.<br><a href="https://doi.org/10.1111/pala.70074" target="_blank" rel="noopener">https://doi.org/10.1111/pala.70074</a></p>
+        <ul class="fields" aria-label="Research fields"><li>Dating</li><li>Dating methods</li><li>Macroevolution</li><li>Palaeontology</li></ul>
       </div>
     </article>
 
     <article class="pub">
-      <a class="fig" href="img/fig/gondw.jpg" data-zoom data-caption="Figure 3 · Journal of Biogeography (2026)"><img src="img/fig/gondw_t.jpg" alt="Map of biogeographic regions above the dated phylogeny of bark beetles with dispersal and vicariance events, and palaeogeographic maps" width="440" height="609" loading="lazy"></a>
-      <div>
-        <div class="pub-meta"><span class="yr">2026</span><span class="jr">Journal of Biogeography</span><span class="badge">IF 3.5</span><span class="badge oa">Open access</span></div>
-        <ul class="fields" aria-label="Research fields"><li>Dating</li><li>Historical biogeography</li><li>Macroevolution</li></ul>
+      <div class="pub-meta"><span class="num">5</span><span class="jr">Journal of Biogeography</span></div>
+      <div class="pub-side">
+        <a class="fig" href="img/fig/gondw.jpg" data-zoom data-caption="Figure 3 · Journal of Biogeography (2026)"><img src="img/fig/gondw_t.jpg" alt="Map of biogeographic regions above the dated phylogeny of bark beetles with dispersal and vicariance events, and palaeogeographic maps" width="440" height="609" loading="lazy"></a>
+        <div class="badges"><span class="badge">IF 3.5</span><span class="badge oa">Open access</span></div>
+      </div>
+      <div class="pub-body">
         <h3><a href="https://doi.org/10.1111/jbi.70179" target="_blank" rel="noopener">Gondwanan origin of bark and ambrosia beetles and their rapid worldwide diversification during the Cretaceous</a></h3>
-        <p class="result">A dated phylogeny covering 70% of genera and time-stratified biogeographic models place the origin of bark and ambrosia beetles in Gondwana (Afrotropics and Neotropics, c. 134 Ma), followed by range expansions that dominated their history.</p>
         <p class="ref"><b>Ferreira, J.</b>, Condamine, F. L., Pajot, L., Peris, D., &amp; Jordal, B. H. (2026). <i>Journal of Biogeography</i>, 53(2), e70179.<br><a href="https://doi.org/10.1111/jbi.70179" target="_blank" rel="noopener">https://doi.org/10.1111/jbi.70179</a></p>
+        <ul class="fields" aria-label="Research fields"><li>Dating</li><li>Historical biogeography</li><li>Macroevolution</li></ul>
       </div>
     </article>
 
     <article class="pub">
-      <a class="fig" href="img/fig/sysbio.jpg" data-zoom data-caption="Figure 1 · Systematic Biology (2026)"><img src="img/fig/sysbio_t.jpg" alt="Total-evidence dated phylogeny of bark beetles including fossils, with the angiosperm radiation and the Angiosperm Terrestrial Revolution highlighted" width="440" height="570" loading="lazy"></a>
-      <div>
-        <div class="pub-meta"><span class="yr">2026</span><span class="jr">Systematic Biology</span><span class="badge">IF 6.2</span><span class="badge oa">Open access</span></div>
-        <ul class="fields" aria-label="Research fields"><li>Dating</li><li>Dating methods</li><li>Macroevolution</li><li>Morphology</li><li>Palaeontology</li></ul>
+      <div class="pub-meta"><span class="num">4</span><span class="jr">Systematic Biology</span></div>
+      <div class="pub-side">
+        <a class="fig" href="img/fig/sysbio.jpg" data-zoom data-caption="Figure 1 · Systematic Biology (2026)"><img src="img/fig/sysbio_t.jpg" alt="Total-evidence dated phylogeny of bark beetles including fossils, with the angiosperm radiation and the Angiosperm Terrestrial Revolution highlighted" width="440" height="570" loading="lazy"></a>
+        <div class="badges"><span class="badge">IF 6.2</span><span class="badge oa">Open access</span></div>
+      </div>
+      <div class="pub-body">
         <h3><a href="https://doi.org/10.1093/sysbio/syag015" target="_blank" rel="noopener">Multiple dating methods and insights from the fossil record reveal that bark beetles predate the Angiosperm Terrestrial Revolution</a></h3>
-        <p class="result">Total-evidence dating with 19 fossils, node dating and the Bayesian Brownian Bridge all date bark beetles before the Angiosperm Terrestrial Revolution (c. 150–135 Ma), and show that the fossil long used to calibrate them, †<i class="tx">Cylindrobrotus pectinatus</i> Kirejtshuk, Azar, Beaver, Mandelshtam &amp; Nel, 2009, is not a stem scolytine.</p>
         <p class="ref"><b>Ferreira, J.</b>, Jordal, B. H., Condamine, F. L., &amp; Peris, D. (2026). <i>Systematic Biology</i>, syag015.<br><a href="https://doi.org/10.1093/sysbio/syag015" target="_blank" rel="noopener">https://doi.org/10.1093/sysbio/syag015</a></p>
+        <ul class="fields" aria-label="Research fields"><li>Dating</li><li>Dating methods</li><li>Macroevolution</li><li>Morphology</li><li>Palaeontology</li></ul>
       </div>
     </article>
 
     <h2 class="yr-sep">2024</h2>
 
     <article class="pub">
-      <a class="fig" href="img/fig/hydro.jpg" data-zoom data-caption="Habitus of Hydroporus queneyi Manuel &amp; Ferreira, 2024 · Zootaxa (2024)"><img src="img/fig/hydro_t.jpg" alt="Habitus of the diving beetle Hydroporus queneyi in dorsal view" width="440" height="636" loading="lazy"></a>
-      <div>
-        <div class="pub-meta"><span class="yr">2024</span><span class="jr">Zootaxa</span><span class="badge">IF 0.9</span></div>
-        <ul class="fields" aria-label="Research fields"><li>Taxonomy</li></ul>
+      <div class="pub-meta"><span class="num">3</span><span class="jr">Zootaxa</span></div>
+      <div class="pub-side">
+        <a class="fig" href="img/fig/hydro.jpg" data-zoom data-caption="Habitus of Hydroporus queneyi Manuel &amp; Ferreira, 2024 · Zootaxa (2024)"><img src="img/fig/hydro_t.jpg" alt="Habitus of the diving beetle Hydroporus queneyi in dorsal view" width="440" height="636" loading="lazy"></a>
+        <div class="badges"><span class="badge">IF 0.9</span></div>
+      </div>
+      <div class="pub-body">
         <h3><a href="https://doi.org/10.11646/zootaxa.5403.2.3" target="_blank" rel="noopener"><i class="tx">Hydroporus queneyi</i> sp. n. from southern France, a new semi-subterranean diving beetle of the <i class="tx">Hydroporus normandi</i>-complex (Coleoptera, Dytiscidae, Hydroporini)</a></h3>
-        <p class="result">Describes <i class="tx">Hydroporus queneyi</i> Manuel &amp; Ferreira, 2024 (genus <i class="tx">Hydroporus</i> Clairville, 1806), a new semi-subterranean diving beetle from the Montpellier area; CO1 sequences place it closer to the Balearic endemic <i class="tx">Hydroporus lluci</i> Fery, 1999 than to its continental relatives.</p>
         <p class="ref">Manuel, M., &amp; <b>Ferreira, J.</b> (2024). <i>Zootaxa</i>, 5403(2), 239–255.<br><a href="https://doi.org/10.11646/zootaxa.5403.2.3" target="_blank" rel="noopener">https://doi.org/10.11646/zootaxa.5403.2.3</a></p>
+        <ul class="fields" aria-label="Research fields"><li>Taxonomy</li></ul>
       </div>
     </article>
 
     <article class="pub">
-      <a class="fig" href="img/fig/oecan.jpg" data-zoom data-caption="Figure 2 · Systematic Entomology (2024)"><img src="img/fig/oecan_t.jpg" alt="Total-evidence dated phylogeny of crickets (Grylloidea) with the origin of Oecanthidae at c. 162 Ma" width="440" height="447" loading="lazy"></a>
-      <div>
-        <div class="pub-meta"><span class="yr">2024</span><span class="jr">Systematic Entomology</span><span class="badge">IF 4.9</span></div>
-        <ul class="fields" aria-label="Research fields"><li>Dating</li><li>Morphology</li><li>Palaeontology</li></ul>
+      <div class="pub-meta"><span class="num">2</span><span class="jr">Systematic Entomology</span></div>
+      <div class="pub-side">
+        <a class="fig" href="img/fig/oecan.jpg" data-zoom data-caption="Figure 2 · Systematic Entomology (2024)"><img src="img/fig/oecan_t.jpg" alt="Total-evidence dated phylogeny of crickets (Grylloidea) with the origin of Oecanthidae at c. 162 Ma" width="440" height="447" loading="lazy"></a>
+        <div class="badges"><span class="badge">IF 4.9</span></div>
+      </div>
+      <div class="pub-body">
         <h3><a href="https://doi.org/10.1111/syen.12625" target="_blank" rel="noopener">First 3D reconstruction of the male genitalia of a Cretaceous fossil cricket: diving into the evolutionary history of the Oecanthidae family (Orthoptera: Grylloidea) with the incorporation of new fossils in its phylogeny and a total-evidence dating approach</a></h3>
-        <p class="result">The internal male genitalia of †<i class="tx">Picogryllus carentonensis</i> Josse &amp; Desutter-Grandcolas, 2023 are reconstructed in 3D for the first time, and total-evidence dating shows that oecanthid crickets date back to the Late Jurassic (c. 162 Ma).</p>
         <p class="ref"><b>Ferreira, J.</b>, Desutter-Grandcolas, L., Nel, A., Josse, H., &amp; de Campos, L. D. (2024). <i>Systematic Entomology</i>, 49(3), 429–446.<br><a href="https://doi.org/10.1111/syen.12625" target="_blank" rel="noopener">https://doi.org/10.1111/syen.12625</a></p>
+        <ul class="fields" aria-label="Research fields"><li>Dating</li><li>Morphology</li><li>Palaeontology</li></ul>
       </div>
     </article>
 
     <article class="pub">
-      <a class="fig" href="img/fig/picofw.jpg" data-zoom data-caption="†Picogryllus carentonensis Josse &amp; Desutter-Grandcolas, 2023 and its 3D forewing · Fossil Record (2024)"><img src="img/fig/picofw_t.jpg" alt="3D reconstruction of Picogryllus carentonensis with the forewing veins in colour, enlarged on the right" width="440" height="452" loading="lazy"></a>
-      <div>
-        <div class="pub-meta"><span class="yr">2024</span><span class="jr">Fossil Record</span><span class="badge">IF 2.1</span><span class="badge oa">Open access</span></div>
-        <ul class="fields" aria-label="Research fields"><li>Morphology</li><li>Palaeontology</li></ul>
+      <div class="pub-meta"><span class="num">1</span><span class="jr">Fossil Record</span></div>
+      <div class="pub-side">
+        <a class="fig" href="img/fig/picofw.jpg" data-zoom data-caption="†Picogryllus carentonensis Josse &amp; Desutter-Grandcolas, 2023 and its 3D forewing · Fossil Record (2024)"><img src="img/fig/picofw_t.jpg" alt="3D reconstruction of Picogryllus carentonensis with the forewing veins in colour, enlarged on the right" width="440" height="452" loading="lazy"></a>
+        <div class="badges"><span class="badge">IF 2.1</span><span class="badge oa">Open access</span></div>
+      </div>
+      <div class="pub-body">
         <h3><a href="https://doi.org/10.3897/fr.27.113100" target="_blank" rel="noopener">First 3D reconstruction of a forewing of a fossil Orthoptera: interpreting the venation pattern in the smallest known cricket with a stridulatory apparatus, †<i class="tx">Picogryllus carentonensis</i> (Orthoptera, Grylloidea, Oecanthidae)</a></h3>
-        <p class="result">The 3D reconstruction of the forewing of †<i class="tx">Picogryllus carentonensis</i> Josse &amp; Desutter-Grandcolas, 2023 identifies every vein and cell, including two crossveins in the mirror, a feature rare in living crickets.</p>
         <p class="ref"><b>Ferreira, J.</b>, Josse, H., de Campos, L. D., Nel, A., &amp; Desutter-Grandcolas, L. (2024). <i>Fossil Record</i>, 27(1), 101–110.<br><a href="https://doi.org/10.3897/fr.27.113100" target="_blank" rel="noopener">https://doi.org/10.3897/fr.27.113100</a></p>
+        <ul class="fields" aria-label="Research fields"><li>Morphology</li><li>Palaeontology</li></ul>
       </div>
     </article>
   </div>
@@ -610,34 +650,35 @@ footer.foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rule
     <h1>Congresses &amp; seminars</h1>
   </div>
 
-  <div class="year-block">
-    <div class="yr">2026</div>
+  <!-- one contribution: copy an <li class="event"> block and put it on top of its year -->
+  <div class="ev-list">
+    <h2 class="yr-sep">2026</h2>
     <ul class="events">
       <li class="event">
+        <div class="ev-head"><div class="place">Oxford, United Kingdom · <span class="kind">Poster</span></div></div>
         <div class="ev">70th Annual Meeting of the Palaeontological Association (PalAss 2026)</div>
-        <div class="place">Oxford, United Kingdom · <span class="kind">Poster</span></div>
         <p class="talk">Diving beetles (Coleoptera: Dytiscidae) through time: uncovering their ancient origin and pulsed diversification.</p>
         <p class="by"><b>Ferreira, J.</b>, Jouault, C., Condamine, F. L., &amp; Peris, D.</p>
         <p class="src"><a href="https://palass.org/sites/default/files/2026-12/abstracts%202026.online.pdf" target="_blank" rel="noopener">Abstract book, p. 105 ↗</a> · <a href="docs/posters/Poster_PalAss_Dytiscidae_A0.pdf" target="_blank" rel="noopener">Poster (PDF) ↗</a></p>
         <figure class="photo"><a class="zoomable" href="img/fig/palass_poster.jpg" data-zoom data-caption="Poster · PalAss 2026, Oxford"><img src="img/fig/palass_poster_t.jpg" alt="Poster Diving beetles (Coleoptera: Dytiscidae) through time, presented at PalAss 2026" width="520" height="735" loading="lazy"></a><figcaption>Poster presentation, PalAss 2026, Oxford.</figcaption></figure>
       </li>
       <li class="event">
+        <div class="ev-head"><div class="place">Uppsala, Sweden · <span class="kind">Oral presentation</span></div></div>
         <div class="ev">BioSyst.EU 2026</div>
-        <div class="place">Uppsala, Sweden · <span class="kind">Oral presentation</span></div>
         <p class="talk">How old are bark beetles (Coleoptera: Curculionidae: Scolytinae)? Revisiting their evolutionary origin using multiple dating approaches.</p>
         <p class="by"><b>Ferreira, J.</b>, Jordal, B. H., Condamine, F. L., &amp; Peris, D.</p>
         <p class="src"><a href="https://drive.google.com/file/d/1biS90Rb407jITgGSP39mgzYJa2-E2Xry/view?usp=drive_link" target="_blank" rel="noopener">Abstract book, p. 37 ↗</a></p>
       </li>
       <li class="event">
+        <div class="ev-head"><div class="place">Tours, France · <span class="kind">Oral presentation</span></div></div>
         <div class="ev">XIII European Congress of Entomology (ECE 2026)</div>
-        <div class="place">Tours, France · <span class="kind">Oral presentation</span></div>
         <p class="talk">Bayesian inferences indicate floral turnovers as deep-time drivers of beetle diversification.</p>
         <p class="by"><b>Ferreira, J.</b>, Jouault, C., Condamine, F. L., &amp; Peris, D.</p>
         <p class="src"><a href="https://www.ece2026.org/wp-content/uploads/2026/06/ECE-2026-Abstract-book.pdf" target="_blank" rel="noopener">Abstract book, #10803 ↗</a></p>
       </li>
       <li class="event">
+        <div class="ev-head"><div class="place">Paris, France · <span class="kind">Oral presentation</span></div></div>
         <div class="ev">Congrès de l’Association Paléontologique Française (APF 2026)</div>
-        <div class="place">Paris, France · <span class="kind">Oral presentation</span></div>
         <p class="talk">Dynamiques macroévolutives des coléoptères à travers le temps.</p>
         <p class="by"><b>Ferreira, J.</b>, Jouault, C., Condamine, F. L., &amp; Peris, D.</p>
         <p class="src"><a href="https://www.assopaleo.fr/" target="_blank" rel="noopener">Association Paléontologique Française ↗</a></p>
@@ -656,14 +697,11 @@ footer.foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rule
         </figure>
       </li>
     </ul>
-  </div>
-
-  <div class="year-block">
-    <div class="yr">2025</div>
+    <h2 class="yr-sep">2025</h2>
     <ul class="events">
       <li class="event">
+        <div class="ev-head"><div class="place">Barcelona, Spain · <span class="kind">Poster</span></div></div>
         <div class="ev">Congress of the European Society for Evolutionary Biology (ESEB 2025)</div>
-        <div class="place">Barcelona, Spain · <span class="kind">Poster</span></div>
         <p class="talk">Fossil placement in dated phylogenies: a case study on bark beetles (Coleoptera: Curculionidae).</p>
         <p class="by"><b>Ferreira, J.</b>, Jordal, B. H., Condamine, F. L., &amp; Peris, D.</p>
         <p class="src"><a href="https://eseb2025.com/docs/eseb2025-abstract-book.pdf" target="_blank" rel="noopener">Abstract book, P02.270 ↗</a> · <a href="docs/posters/ESEB_Ferreira_et_al_Scolytinae.pdf" target="_blank" rel="noopener">Poster (PDF) ↗</a></p>
@@ -673,16 +711,17 @@ footer.foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rule
         </div>
       </li>
       <li class="event">
+        <div class="ev-head"><div class="place">Kraków, Poland · <span class="kind">Oral presentation</span></div></div>
         <div class="ev">Fossil Insects: Bridging Past &amp; Present</div>
-        <div class="place">Kraków, Poland · 40th anniversary of the Palaeoentomological Section of the Polish Entomological Society · <span class="kind">Oral presentation</span></div>
+        <div class="ev-note">40th anniversary of the Palaeoentomological Section of the Polish Entomological Society</div>
         <p class="talk">Evolutionary insights on Scolytinae (Coleoptera: Curculionidae) based on fossil and phylogenetic data.</p>
         <p class="by"><b>Ferreira, J.</b>, Jordal, B. H., Condamine, F. L., &amp; Peris, D.</p>
         <p class="src"><a href="https://fossilbpp.ug.edu.pl/book_fossilbpp/" target="_blank" rel="noopener">Book of abstracts, p. 30 ↗</a></p>
         <figure class="photo"><a class="zoomable" href="img/fig/krakow.jpg" data-zoom data-caption="Talk · Fossil Insects: Bridging Past &amp; Present, Kraków (2025)"><img src="img/fig/krakow_t.jpg" alt="Jules Ferreira giving a talk in Kraków" width="440" height="700" loading="lazy"></a><figcaption>Oral presentation, Fossil Insects: Bridging Past &amp; Present 2025, Kraków.</figcaption></figure>
       </li>
       <li class="event">
+        <div class="ev-head"><div class="place">Online · <span class="kind">Oral presentation (recorded video)</span></div></div>
         <div class="ev">5th Palaeontological Virtual Congress</div>
-        <div class="place">Online · <span class="kind">Oral presentation (recorded video)</span></div>
         <p class="talk">State of the art in Coleoptera macroevolution: a fossil record perspective.</p>
         <p class="by"><b>Ferreira, J.</b>, Jouault, C., Condamine, F. L., &amp; Peris, D.</p>
         <p class="src"><a href="https://www.palaeovc.org/" target="_blank" rel="noopener">Palaeontological Virtual Congress ↗</a></p>
@@ -692,9 +731,10 @@ footer.foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rule
 
   <div>
     <h2 class="sub">Seminars</h2>
-    <ul class="events" style="margin-top:1.2rem">
+    <ul class="events seminars" style="margin-top:1.2rem">
       <li class="event">
-        <div class="place">23 April 2026 · Institut Botànic de Barcelona (IBB) · <span class="kind">Oral presentation</span></div>
+        <div class="ev-head"><div class="place">23 April 2026 · <span class="kind">Oral presentation</span></div></div>
+        <div class="ev">Institut Botànic de Barcelona (IBB)</div>
         <p class="talk">Using the fossil record to explore macroevolutionary patterns: a case study on Coleoptera.</p>
         <figure class="photo"><a class="zoomable" href="img/fig/seminar.jpg" data-zoom data-caption="Seminar · Institut Botànic de Barcelona (IBB), 2026"><img src="img/fig/seminar_t.jpg" alt="Jules Ferreira presenting his seminar at the Institut Botànic de Barcelona" width="440" height="587" loading="lazy"></a><figcaption>Oral presentation, seminar at the Institut Botànic de Barcelona (IBB), 2026.</figcaption></figure>
       </li>
@@ -711,12 +751,11 @@ footer.foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rule
   </div>
 
   <div>
-    <article class="feature">
+    <article class="feature compact">
       <a class="zoomable" href="img/fig/cnopus.jpg" data-zoom data-caption="†Cnopus twentyonepilotorum Ferreira &amp; Nel, 2026 in Oise amber and its 3D reconstruction · ZooKeys (2026)"><img src="img/fig/cnopus_t.jpg" alt="Cnopus twentyonepilotorum in Oise amber and its synchrotron 3D reconstruction" width="440" height="450" loading="lazy"></a>
       <div>
         <div class="label">Science meets music · November 2026</div>
         <h3>†<i>Cnopus twentyonepilotorum</i>, a 53-million-year-old beetle named after Twenty One Pilots</h3>
-        <p>A puppet beetle (Aderidae) the size of a poppy seed (1.09 mm), preserved in the lowermost Eocene Oise amber of France and studied with synchrotron X-ray microtomography. Its name honours the band Twenty One Pilots for helping to make mental health easier to talk about. The story reached science news sites, music media and the band’s fan community, bringing a fossil beetle to an audience that rarely hears about palaeontology.</p>
         <ul class="reach-stats" aria-label="Press coverage in numbers">
           <li>42 news outlets</li><li>6 languages</li><li>Europe, Americas</li><li>7,813 views on ZooKeys · 15 Dec 2026</li><li><a href="https://www.altmetric.com/details.php?domain=zookeys.pensoft.net&amp;citation_id=207895551&amp;tab=twitter" target="_blank" rel="noopener" style="color:inherit">Posted by 874 X users ↗</a></li>
         </ul>
@@ -724,12 +763,11 @@ footer.foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rule
       </div>
     </article>
 
-    <article class="feature">
+    <article class="feature compact">
       <a class="zoomable" href="img/fig/ptin.jpg" data-zoom data-caption="†Imaginedraconium daemon Ferreira, 2026 in Oise amber and its 3D reconstruction · Annals of the Entomological Society of America (2026)"><img src="img/fig/ptin_t.jpg" alt="Imaginedraconium daemon in Oise amber (left) and its 3D reconstruction in ventral view with the legs in colour (right)" width="440" height="330" loading="lazy"></a>
       <div>
         <div class="label">Science meets music · November 2026</div>
         <h3>†<i>Imaginedraconium daemon</i>: a 53-million-year-old beetle in honour of Imagine Dragons</h3>
-        <p>A tiny Ptinidae beetle from the lowermost Eocene Oise amber of France, the first fossil of the “Cryptoramorphini” group, which today lives mainly in tropical and subtropical regions. Synchrotron X-ray microtomography at ALBA revealed its underside, hidden under the optical microscope. Its name honours the band Imagine Dragons for their support of environmental sustainability and climate action.</p>
         <p class="fref"><b>Ferreira, J.</b>, Spiessberger, E. L., Nel, A., Patera, A., &amp; Peris, D. (2026). <i>Annals of the Entomological Society of America</i>, saag043 · <a href="https://doi.org/10.1093/aesa/saag043" target="_blank" rel="noopener">Read the article ↗</a> · <a href="https://www.cells.es/en/public/news/rocking-the-prehistoric-world-53-million-year-old-beetles-named-after-rock-bands-revealed-by-alba" target="_blank" rel="noopener">ALBA Synchrotron news ↗</a></p>
       </div>
     </article>
@@ -815,8 +853,9 @@ footer.foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rule
     <h1>Funding</h1>
   </div>
 
-  <ul class="rows">
+  <ul class="rows dated">
     <li>
+      <div class="when"><span class="label">2024 – present</span></div>
       <div>
         <div class="what">JAE-Predoc PhD contract</div>
         <div class="who">Spanish National Research Council (CSIC)</div>
@@ -824,6 +863,7 @@ footer.foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rule
       </div>
     </li>
     <li>
+      <div class="when"><span class="label">2026</span></div>
       <div>
         <div class="what">IMOVE mobility grant</div>
         <div class="who">Spanish National Research Council (CSIC)</div>
@@ -831,6 +871,7 @@ footer.foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rule
       </div>
     </li>
     <li>
+      <div class="when"><span class="label">2026</span></div>
       <div>
         <div class="what">Mobility grant</div>
         <div class="who">Swiss Systematics Society (SSS)</div>
@@ -841,7 +882,8 @@ footer.foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rule
   <div>
     <h2 class="sub">Research projects supporting my work</h2>
     <ul class="rows" style="margin-top:1rem;border-top:0">
-      <li><div><div class="what">FLOW</div><div class="code">PID2023-151735NA-I00 · Ministry of Science, Innovation and Universities of Spain (MICIU/AEI/FEDER)</div></div><div></div></li>
+      <li><div><div class="what">FLOW</div><div class="who">Principal investigator: Dr David Peris</div><div class="code">PID2023-151735NA-I00 · Ministry of Science, Innovation and Universities of Spain (MICIU/AEI/FEDER)</div></div></li>
+      <li><div><div class="what">HIPI</div><div class="who">Principal investigator: Dr David Peris</div><div class="code">CNS2024-154417 · Ministry of Science, Innovation and Universities of Spain (MICIU/AEI)</div></div></li>
     </ul>
   </div>
 </section>
@@ -857,10 +899,10 @@ footer.foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rule
     <h2 class="sub">PhD &amp; research facilities</h2>
     <ul class="timeline" style="margin-top:1.4rem">
     <li>
-      <div class="when"><span class="label">Current</span></div>
+      <div class="when"><span class="label">2024 – present</span></div>
       <div>
         <h3>PhD candidate</h3>
-        <div class="inst">IBB (CSIC-CMCNB) &amp; Facultat de Ciències de la Terra, UB, Barcelona, Spain</div>
+        <div class="inst">Departament de Biodiversitat, Sistemàtica i Evolució, IBB (CSIC-CMCNB) &amp; Departament de Dinàmica de la Terra i de l’Oceà, Facultat de Ciències de la Terra, UB, Barcelona, Spain</div>
         <p class="desc">Macroevolution of beetles from the fossil record, supervised by Dr David Peris (IBB) and Dr Fabien L. Condamine (ISEM). Funded by a CSIC JAE-Predoc contract.</p>
       </div>
     </li>
@@ -880,7 +922,15 @@ footer.foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rule
     <h2 class="sub">Research stays</h2>
     <ul class="timeline" style="margin-top:1.4rem">
     <li>
-      <div class="when"><span class="label">During the PhD</span></div>
+      <div class="when"><span class="label">2026</span></div>
+      <div>
+        <h3>Research stay · 1 week</h3>
+        <div class="inst">Oxford University Museum of Natural History, University of Oxford, United Kingdom</div>
+        <p class="desc">Invited by Dr Corentin Jouault.</p>
+      </div>
+    </li>
+    <li>
+      <div class="when"><span class="label">2026</span></div>
       <div>
         <h3>Research stay · 2 months</h3>
         <div class="inst">ISEM (CNRS – Université de Montpellier), Montpellier, France</div>
@@ -888,7 +938,7 @@ footer.foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rule
       </div>
     </li>
     <li>
-      <div class="when"><span class="label">During the PhD</span></div>
+      <div class="when"><span class="label">2025</span></div>
       <div>
         <h3>Research stay · 1 month</h3>
         <div class="inst">MNHN &amp; ISYEB, Paris, France</div>
