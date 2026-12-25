@@ -165,9 +165,6 @@ svg.strip{display:block;width:100%;min-width:640px;height:auto}
 .strip .per{font-family:var(--mono);font-size:10px}
 .deeptime .note{margin-top:.6rem;font:400 .74rem/1.5 var(--mono);color:var(--muted)}
 
-.skills{display:flex;flex-direction:column;gap:1.3rem}
-.skill-row{display:grid;grid-template-columns:12.5rem minmax(0,1fr);gap:1.2rem;align-items:start}
-.skill-row h3{font-size:.92rem;padding-top:.3rem}
 .chips{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;margin:0;padding:0}
 .chips li{font:400 .76rem/1.25 var(--mono);background:var(--chip);padding:.42rem .6rem;border-radius:3px}
 
@@ -341,7 +338,6 @@ footer.foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rule
   .intro{grid-template-columns:minmax(0,1fr);gap:1.4rem}
   .portrait{order:-1;max-width:10.5rem}
   .interests{grid-template-columns:minmax(0,1fr)}
-  .skill-row{grid-template-columns:minmax(0,1fr);gap:.5rem}
   .pub{gap:.6rem .85rem}
   .timeline li,.rows.dated li{grid-template-columns:minmax(0,1fr);gap:.4rem}
   .timeline li.with-photo{grid-template-columns:5rem minmax(0,1fr);grid-template-areas:"when when" "photo body";grid-template-rows:auto auto;gap:.4rem .85rem}
@@ -370,6 +366,7 @@ footer.foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rule
       <a href="#outreach">Outreach</a>
       <a href="#funding">Funding</a>
       <a href="#experience">Experience</a>
+      <a href="#skills">Skills &amp; Expertise</a>
       <a href="#collaborations">Collaborations</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -464,40 +461,6 @@ footer.foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rule
       <figure>
         <a class="zoomable" href="img/fig/field2.jpg" data-zoom data-caption="In the field"><img src="img/fig/field2_t.jpg" alt="Jules Ferreira sampling a stream with an aquatic net" width="469" height="620" loading="lazy"></a>
       </figure>
-    </div>
-  </div>
-
-  <div>
-    <h2 class="sub">Skills &amp; Expertise</h2>
-    <div class="skills" style="margin-top:1.3rem">
-      <div class="skill-row">
-        <h3>Palaeontology &amp; systematics</h3>
-        <ul class="chips">
-          <li>Description of new taxa</li><li>Phylogenetic analyses</li><li>Comparative morphology</li><li>Interpretive drawings</li><li>Taxonomy</li>
-        </ul>
-      </div>
-      <div class="skill-row">
-        <h3>Imaging &amp; 3D</h3>
-        <ul class="chips">
-          <li>Synchrotron phase-contrast microtomography</li><li>3D segmentation &amp; rendering (Avizo, VG Studio, 3D Slicer)</li><li>Focus stacking (Helicon Focus)</li>
-        </ul>
-      </div>
-      <div class="skill-row">
-        <h3>Phylogenetics &amp; dating</h3>
-        <ul class="chips">
-          <li>Phylogenetic inference (IQ-TREE, MrBayes, BEAST, RevBayes)</li><li>Total-evidence dating with the fossilized birth–death model (MrBayes, BEAST, RevBayes)</li><li>Tip dating with the fossilized birth–death model</li><li>Node dating</li><li>Morphological matrices (Mesquite)</li><li>Molecular data treatment</li><li>CO1 sequence analysis</li>
-        </ul>
-      </div>
-      <div class="skill-row">
-        <h3>Macroevolution &amp; biogeography</h3>
-        <ul class="chips">
-          <li>Bayesian Brownian Bridge (rootBBB)</li><li>PyRate: RJMCMC, BDCS, MCDD, MBD, DES, ADE &amp; ADE-NN, BDC, BDNN</li><li>DeepDive</li><li>Tapestree: CBD, BDD, CFBD, FBDD, OBD, OBDD, DBM, ESSE, TRIBE</li><li>BAMM</li><li>ClaDS</li><li>RevBayes</li><li>State-dependent speciation and extinction models (SSE)</li><li>Ancestral state reconstruction</li><li>BioGeoBEARS</li><li>Phylogenetic comparative methods</li>
-        </ul>
-      </div>
-      <div class="skill-row">
-        <h3>Programming</h3>
-        <ul class="chips"><li>R</li><li>Python</li><li>HTML</li></ul>
-      </div>
     </div>
   </div>
 </section>
@@ -1040,6 +1003,49 @@ footer.foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rule
   </div>
 </section>
 
+<!-- ===================== SKILLS ===================== -->
+<section data-tab="skills" id="skills" aria-label="Skills and expertise">
+  <div class="sec-title">
+    <div class="label">Methods, software &amp; programming</div>
+    <h1>Skills &amp; Expertise</h1>
+  </div>
+
+  <div>
+    <h2 class="sub">Palaeontology &amp; systematics</h2>
+    <ul class="chips" style="margin-top:1.1rem">
+      <li>Description of new taxa</li><li>Phylogenetic analyses</li><li>Comparative morphology</li><li>Interpretive drawings</li><li>Taxonomy</li>
+    </ul>
+  </div>
+
+  <div>
+    <h2 class="sub">Imaging &amp; 3D</h2>
+    <ul class="chips" style="margin-top:1.1rem">
+      <li>Synchrotron phase-contrast microtomography</li><li>3D segmentation &amp; rendering (Avizo, VG Studio, 3D Slicer)</li><li>Focus stacking (Helicon Focus)</li>
+    </ul>
+  </div>
+
+  <div>
+    <h2 class="sub">Phylogenetics &amp; dating</h2>
+    <ul class="chips" style="margin-top:1.1rem">
+      <li>Phylogenetic inference (IQ-TREE, MrBayes, BEAST, RevBayes)</li><li>Total-evidence dating with the fossilized birth–death model (MrBayes, BEAST, RevBayes)</li><li>Tip dating with the fossilized birth–death model</li><li>Node dating</li><li>Morphological matrices (Mesquite)</li><li>Molecular data treatment</li><li>CO1 sequence analysis</li>
+    </ul>
+  </div>
+
+  <div>
+    <h2 class="sub">Macroevolution &amp; biogeography</h2>
+    <ul class="chips" style="margin-top:1.1rem">
+      <li>Bayesian Brownian Bridge (rootBBB)</li><li>PyRate: RJMCMC, BDCS, MCDD, MBD, DES, ADE &amp; ADE-NN, BDC, BDNN</li><li>DeepDive</li><li>Tapestree: CBD, BDD, CFBD, FBDD, OBD, OBDD, DBM, ESSE, TRIBE</li><li>BAMM</li><li>ClaDS</li><li>RevBayes</li><li>State-dependent speciation and extinction models (SSE)</li><li>Ancestral state reconstruction</li><li>BioGeoBEARS</li><li>PhyGeo (spatially explicit biogeography)</li><li>Phylogenetic comparative methods</li>
+    </ul>
+  </div>
+
+  <div>
+    <h2 class="sub">Programming</h2>
+    <ul class="chips" style="margin-top:1.1rem">
+      <li>R</li><li>Python</li><li>HTML</li>
+    </ul>
+  </div>
+</section>
+
 <!-- ===================== COLLABORATIONS ===================== -->
 <section data-tab="collaborations" id="collaborations" aria-label="Collaborations">
   <div class="sec-title">
@@ -1152,7 +1158,7 @@ footer.foot{margin-top:3.5rem;padding-top:1.2rem;border-top:1px solid var(--rule
 
 <script>
 (function () {
-  var TABS = ['about', 'publications', 'congresses', 'outreach', 'funding', 'experience', 'collaborations', 'contact'];
+  var TABS = ['about', 'publications', 'congresses', 'outreach', 'funding', 'experience', 'skills', 'collaborations', 'contact'];
   var sections = Array.prototype.slice.call(document.querySelectorAll('section[data-tab]'));
   var links = Array.prototype.slice.call(document.querySelectorAll('nav.tabs a'));
   function show(h, scroll) {
